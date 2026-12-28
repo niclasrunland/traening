@@ -1,5 +1,5 @@
 /* Træningsapp. Al data ligger i ét objekt (S), som gemmes i IndexedDB på telefonen. */
-const VERSION='4.0.0';
+const VERSION='4.1.0';
 // Valgfrit: adressen på din egen serverfunktion til AI-skøn. Den får {text} og skal svare {items:[{navn,gram,kcal,protein}]}.
 // Læg aldrig en API-nøgle i denne fil.
 const AI_URL='';
@@ -35,13 +35,13 @@ const walk_=(m,p)=>({k:'Løbebånd',m,p,t:'Rask gang med 4-8 % stigning'}),bike=
 function genPlan({focus,days,eq,goal}){const D_=[...days].sort((a,b)=>a-b),car=goal=='tab'?[walk_(20,1),bike(10,0),bike(25,1),bike(15,0),walk_(15,0)]:[bike(10,0),walk_(15,0),null,bike(10,0),null];
  return MIX[focus][D_.length].split(' ').map((t,j)=>{const seen=new Set,l=[];for(const[id,q]of TPL[t][1]){const x=eq=='m'?EASY[id]||id:id;if(seen.has(x))continue;seen.add(x);l.push([x,x=='flyes'?'10-15 reps':q])}return mk(t,D_[j],TPL[t][0],l,car[j]&&{...car[j]})})}
 const APPS=[undefined,'traening','m-traening'];
-const fresh=()=>({v:1,app:'traening',prof:{name:'',sex:'',goal:'',age:null,h:null,sw:null,gw:null,gt:null},set:{theme:'auto',big:120,small:75,step:{},rest:{},sound:1,fx:1,hap:1,bar:20,hello:''},weeks:{1:{n:1,start:monday(iso()),goal:0,prot:0,days:genPlan({focus:'hel',days:[0,1,3,4],eq:'',goal:'tab'}),done:{},logs:{}}},body:[],food:[],fav:[],acts:[],steps:{},pics:[],seen:'',timer:null,notes:{},act:null,bak:0,snooze:0,born:Date.now(),kno:''});
+const fresh=()=>({v:1,app:'traening',hx:1,prof:{name:'',sex:'',goal:'',age:null,h:null,sw:null,gw:null,gt:null},set:{theme:'auto',big:120,small:75,step:{},rest:{},sound:1,fx:1,hap:1,bar:20,hello:''},weeks:{1:{n:1,start:monday(iso()),goal:0,prot:0,days:genPlan({focus:'hel',days:[0,1,3,4],eq:'',goal:'tab'}),done:{},logs:{}}},body:[],food:[],fav:[],acts:[],steps:{},pics:[],seen:'',timer:null,notes:{},act:null,bak:0,snooze:0,born:Date.now(),kno:''});
 // Når datamodellen ændres: hæv v, og tilføj et trin her, så historikken følger med.
 function migrate(o){if(!o||typeof o!='object'||!o.weeks||!Object.keys(o.weeks).length)throw Error('format');if(!APPS.includes(o.app))throw Error('anden');if(o.v>1)throw Error('nyere');const b=fresh(),M=o.app=='m-traening';
  const s={...b,...o,v:1,prof:{...b.prof,...o.prof},set:{...b.set,...o.set}};s.set.step??={};s.set.rest??={};for(const k of['notes','steps'])if(!s[k]||typeof s[k]!='object'||Array.isArray(s[k]))s[k]={};for(const k of['body','food','fav','acts','pics'])if(!Array.isArray(s[k]))s[k]=[];
  for(const n in s.weeks){const w=s.weeks[n];if(!Array.isArray(w.days)||!w.days.length)throw Error('format');w.n=+n;w.done??={};w.logs??={};w.ses??={};w.goal=+w.goal||0;w.prot=+w.prot||0;w.start??=monday(iso())}
  // Data fra før den fælles app: udfyld køn og mål, og behold resten uændret.
- if(!s.prof.goal)s.prof.goal=M?'byg':'tab';if(!s.prof.sex)s.prof.sex=M?'k':'m';if(M&&!o.set?.hello)s.set.hello='GOD TRÆNING SKAT';s.app='traening';delete s.p2;return s}
+ if(!s.prof.goal)s.prof.goal=M?'byg':'tab';if(!s.prof.sex)s.prof.sex=M?'k':'m';if(!o.hx){if(s.set.hello=='GOD TRÆNING SKAT')s.set.hello='';s.hx=1}s.app='traening';delete s.p2;return s}
 let S=fresh(),DB=null,mem=false,cache={},saveT;
 const idb=(m,v)=>new Promise((ok,no)=>{const t=DB.transaction('kv',m=='get'?'readonly':'readwrite'),q=m=='get'?t.objectStore('kv').get('state'):t.objectStore('kv').put(v,'state');t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)});
 const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('traening',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);setTimeout(()=>no(Error('timeout')),6000)});
@@ -541,7 +541,4 @@ async function boot(){try{DB=await openDB();const s=await idb('get');if(s)S=migr
   // Lige efter åbning opdaterer appen selv. Ellers viser forsiden en knap. Aldrig under en træning.
   const ready=()=>{if(!reg.waiting||!navigator.serviceWorker.controller)return;updReady=1;if(!S.act&&!DG.open&&!C.open&&Date.now()-seen<15e3)A.upd();else if(view=='hj'&&!DG.open)render()};
   const watch=()=>reg.installing?.addEventListener('statechange',ready);reg.addEventListener('updatefound',watch);watch();ready();document.addEventListener('visibilitychange',()=>{if(!document.hidden){seen=Date.now();ready();reg.update().catch(()=>{})}})}catch{}}}
-// Hilsen ved åbning (valgfri, vælges under Profil): tæller fra 0 til 100 % på 2 sekunder. Springes over, når appen genindlæser efter en opdatering.
-(()=>{const e=$('splash');if(!e)return;if(e.hidden){e.remove();return}let hop=0;try{hop=sessionStorage.getItem('hop');sessionStorage.removeItem('hop')}catch{}if(hop){e.remove();return}
- const b=e.querySelector('.spb i'),p=e.querySelector('.spp'),f=e.querySelector('svg'),st=performance.now(),go=n=>{const u=Math.max(0,Math.min(1,(n-st)/2000));b.style.width=u*100+'%';p.textContent=Math.floor(u*100)+' %';e.firstElementChild.setAttribute('aria-valuenow',Math.floor(u*100));f.innerHTML=draw(CHEER,still.matches?1:(1-Math.cos(u*4*Math.PI))/2);if(u<1)return requestAnimationFrame(go);setTimeout(()=>{const a=an(e,[{opacity:1},{opacity:0}],{duration:260,easing:'ease-out'});if(a)a.onfinish=()=>e.remove();else e.remove()},120)};requestAnimationFrame(go)})();
 boot();
