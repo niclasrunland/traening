@@ -19,6 +19,9 @@ Andre kan se appens kode, men ikke dine data. De bliver på din telefon.
 
 Åbn appen fra ikonet, og brug den derfra fra start. På iPhone har Safari og appen på hjemmeskærmen hver sin lagring.
 
+## Flere brugere
+Alle bruger samme link. Første gang spørger appen om køn, alder, vægt, mål og træningsdage og laver en plan. Hver persons data ligger kun på deres egen telefon, så ingen kan se hinandens.
+
 ## 3. Pas på dine data
 Tag en kopi under Profil > Eksportér en gang imellem. Sletter du appen eller browserens data, forsvinder dine data også.
 

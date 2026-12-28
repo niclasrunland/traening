@@ -1,3 +1,5 @@
+// 1 = kvindelig figur med hestehale. Sættes af app.js ud fra profilen.
+let FEM=0;
 // Øvelser, alternativer og tegninger.
 // s skulder, h hofte, w hånd, a ankel, hd hoved, k_ knæ: [start, slut]. v:1 set forfra, v:2 set ovenfra.
 // k: kg = samlet vægt, db = kg pr. håndvægt, assist = hjælpevægt, sec = sekunder, bw = kropsvægt.
@@ -58,13 +60,35 @@ siddelaeg:{m:['calf'],k:'kg',l:'Lægge',n:'Siddende lægpres',s:[116,98],h:[120,
 etben:{m:['calf'],k:'db',l:'Lægge',n:'Lægpres på ét ben',s:[[138,43],[140,25]],h:[[136,105],[138,87]],hd:[[142,20],[144,2]],w:[[141,108],[143,90]],a:[[136,200],[138,182]],toe:[152,194],g:'step',d:'db',t:['Stå med én forfod på et trin, og støt dig med den frie hånd.','Løft dig helt op på tæerne.','Sænk hælen langsomt. Skift ben.'],f:'Du bruger støttehånden til at løfte. Den er kun til balance.',q:'single leg calf raise form'},
 crunch:{eb:-1,m:['abs'],k:'bw',l:'Mave',n:'Mavebøjninger',s:[[98,203],[108,178]],h:[158,204],hd:[[75,203],[88,164]],w:[[124,188],[134,172]],a:[206,208],t:['Lig på ryggen med bøjede knæ og hænderne på brystet.','Rul skulderbladene op fra gulvet.','Sænk langsomt.'],f:'Du trækker i nakken. Hold hagen let inde.',q:'crunch exercise form'},
 hojplanke:{m:['abs','sho'],k:'sec',still:1,fs:-1,l:'Mave og skuldre',n:'Høj planke',s:[104,142],h:[164,166],hd:[84,130],w:[106,208],a:[254,196],toe:[258,209],t:['Sæt hænderne lige under skuldrene.','Hold kroppen i en lige linje.','Træk vejret roligt.'],f:'Hoften synker. Stop, når du ikke kan holde linjen.',q:'high plank form'}});
+Object.assign(P,{
+abdukt:{m:['glu'],k:'kg',l:'Siden af ballerne',n:'Hofteabduktion',v:1,sy:104,hy:162,w:[32,166],k_:[[14,178],[46,172]],a:[[14,208],[50,205]],g:'chair',d:'padk',t:['Sid med puderne på ydersiden af knæene og ryggen mod ryglænet.','Pres knæene ud til siden, så langt du kan med kontrol.','Hold 1 sek., og gå langsomt tilbage.'],f:'Du bruger fart og lader vægten falde tilbage. Hold spændingen hele vejen.',q:'hip abduction machine form'},
+kick:{m:['glu'],k:'kg',l:'Baller',n:'Kickback i kabel',s:[[166,58],[172,62]],h:[154,118],hd:[[171,35],[180,40]],w:[212,102],a:[[160,204],[98,186]],a2:[162,208],toe2:[177,211],g:'low',d:'cableleg',t:['Sæt remmen om anklen, og hold fast i stativet.','Før benet bagud, til du mærker ballen spænde.','Gå langsomt tilbage. Tag alle reps, og skift ben.'],f:'Du svajer i lænden for at komme højere. Hold overkroppen i ro, og løft kun med ballen.',q:'cable glute kickback form'},
+bulgar:{m:['quad','glu'],k:'db',big:1,l:'Baller og forlår',n:'Bulgarsk split squat',s:[[152,62],[158,102]],h:[[148,124],[146,163]],hd:[[156,39],[166,80]],w:[[152,127],[158,167]],a:[192,208],a2:[94,164],toe2:[80,168],g:'bbox',d:'db',t:['Stå et godt skridt foran bænken med den bagerste fod på bænken.','Læn overkroppen lidt frem, og sænk dig lige ned.','Pres op gennem hælen på det forreste ben. Skift ben efter alle reps.'],f:'Den forreste fod står for tæt på bænken. Ryk den frem, så hælen bliver i gulvet.',q:'bulgarian split squat glute form'},
+stepup:{m:['quad','glu'],k:'db',big:1,l:'Baller og forlår',n:'Step-up',s:[[142,64],[172,30]],h:[[130,124],[169,92]],hd:[[148,42],[175,7]],w:[[144,129],[174,95]],a:[172,182],a2:[[118,208],[152,184]],g:'sbox',d:'db',t:['Sæt hele foden op på kassen.','Pres gennem hælen, og rejs dig op på kassen.','Sænk dig langsomt ned igen. Tag alle reps, og skift ben.'],f:'Du sætter af med det nederste ben. Lad det øverste ben gøre arbejdet.',q:'dumbbell step up glute form'}});
+P.benloft={m:['abs'],k:'bw',l:'Mave',n:'Liggende benløft',s:[98,203],h:[158,204],hd:[75,203],w:[146,209],eb:-1,la:1,a:[[250,199],[172,111]],t:['Lig på ryggen med hænderne ved siden af eller under bagdelen.','Løft de næsten strakte ben, til de peger mod loftet.','Sænk langsomt, så langt lænden bliver i gulvet.'],f:'Lænden slipper gulvet. Bøj knæene lidt, eller sænk benene mindre.',q:'lying leg raise form'};
+P.sidem={m:['sho'],k:'kg',l:'Skuldre',n:'Sidehævninger i maskine',v:1,sy:104,hy:162,w:[[42,150],[82,104]],pol:1,k_:[26,174],a:[26,208],g:'chair',d:'hnd',t:['Indstil sædet, så skuldrene er ud for maskinens led.','Løft armene ud til siden, til de er i skulderhøjde.','Sænk langsomt på 2-3 sek.'],f:'Du trækker skuldrene op mod ørerne. Hold dem nede.',q:'machine lateral raise form'};
+P.benpreshoj={...P.benpres,m:['glu','ham','quad'],l:'Baller og baglår',n:'Benpres, høje fødder',t:['Sæt fødderne højt på pladen i skulderbredde.','Sænk roligt, så langt lænden bliver på puden.','Pres op gennem hælene uden at låse knæene hårdt.'],f:'Bagdelen løfter sig fra sædet i bunden. Stop lidt før.',q:'leg press high foot placement glutes'};
+Object.assign(P.hip,{l:'Baller og baglår'});
 const ALT={
+abdukt:[['kick','Rammer ballerne ét ben ad gangen.'],['bro','Kræver intet udstyr.']],
+crunch:[['benloft','Træner maven med vægt på den nederste del.']],
+benloft:[['crunch','Lettere at styre og skånsom for hoften.']],
+kick:[['bro','Kræver intet udstyr.'],['stepup','Træner baller og lår samtidig.']],
+bulgar:[['split','Samme øvelse med begge fødder i gulvet. Lettere at balancere.'],['stepup','Ét ben ad gangen på en kasse.'],['benpreshoj','Tungt og uden krav til balance.']],
+stepup:[['bulgar','Mere stræk i ballen.'],['split','Begge fødder i gulvet.'],['goblet','Træner begge ben samtidig.']],
+benpreshoj:[['benpres','Fødderne midt på pladen. Lidt mere forlår.'],['bulgar','Fri vægt og ét ben ad gangen.'],['hip','Rammer ballerne mest direkte.'],['goblet','Kræver kun en håndvægt.']],
 baenk:[['brystm','Maskinen styrer banen, så du kan træne tungt uden makker.'],['skraa','Samme muskler med mere vægt på øvre bryst.'],['armboj','Kræver intet udstyr.']],
 skraa:[['brystm','Stabil og nem at justere.'],['baenk','Samme pres, bare fladt.'],['flyes','Træner brystet uden at trætte triceps.']],
-brystm:[['baenk','Samme muskler med fri vægt.'],['skraa','Mere øvre bryst.'],['armboj','Kræver intet udstyr.']],
+brystm:[['flyes','Isolerer brystet i maskine.'],['baenk','Samme muskler med fri vægt.'],['armboj','Kræver intet udstyr.']],
 lat:[['latsmal','Samme maskine med et greb, der er skånsomt for skuldrene.'],['pull','Samme træk med støtte fra maskinen.'],['straekpull','Rammer ryggen uden at trætte biceps.']],
 pull:[['lat','Samme bevægelse siddende og let at justere.'],['latsmal','Smalt greb med lidt mere biceps.'],['straekpull','Rammer ryggen uden at trætte biceps.']],
 skulder:[['skulderm','Samme pres i en stabil maskine.'],['side','Isolerer skuldrene uden pres.']],
+skulderm:[['sidem','Isolerer skuldrene i maskine.'],['brystm','Pres i maskine med mere vægt på brystet.']],
+sidem:[['skulderm','Træner skuldrene tungere.'],['pec','Bagsiden af skuldrene i maskine.']],
+flyes:[['brystm','Tungere pres, der også tager triceps.'],['skraa','Skråt pres med håndvægte.']],
+kabelcurl:[['curl','Samme bevægelse med håndvægte.'],['hammer','Tager også underarmene med.']],
+kabelrev:[['pec','Samme bevægelse i maskine.']],
+latsmal:[['lat','Bredere greb i samme maskine.'],['pull','Samme træk med støtte fra maskinen.']],
 pec:[['kabelrev','Samme bevægelse i kabeltårnet.'],['side','Træner skuldrene, dog mest siden.']],
 side:[['sidesid','Samme øvelse med mindre kropssving.'],['skulderm','Træner skuldrene tungere.']],
 tri:[['overhead','Rammer triceps i strakt stilling.'],['smalbaenk','Tungere øvelse, der også tager brystet.']],
@@ -76,7 +100,7 @@ ext:[['benpres','Træner forlår og baller tungt.'],['split','Ét ben ad gangen 
 legcurl:[['siddecurl','Samme muskel i siddende maskine.'],['hip','Baller og baglår med fri vægt.'],['bro','Kræver intet udstyr.']],
 siddecurl:[['legcurl','Samme muskel liggende.'],['bro','Kræver intet udstyr.']],
 laeg:[['siddelaeg','Samme muskelgruppe siddende.'],['etben','Kræver kun et trin og en håndvægt.']],
-hip:[['bro','Samme bevægelse på gulvet.'],['split','Baller og lår, ét ben ad gangen.']],
+hip:[['bro','Samme bevægelse på gulvet.'],['benpreshoj','Tungt for ballerne i maskine.'],['bulgar','Baller og lår, ét ben ad gangen.']],
 planke:[['hojplanke','Samme øvelse på strakte arme.'],['crunch','Træner maven med bevægelse.']]};
 
 const ln=(p,w,c)=>`<polyline points="${p.map(q=>q.map(v=>v.toFixed(1)).join()).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -90,7 +114,7 @@ pull:gp('M160 -10V6M160 180V212M138 212H182',6)+pad('M132 178H188'),chin:gp('M10
 top:pad('M140 104H180',14),topb:pad('M140 150H180',14),tower:gp('M216 212V8H194M202 212H230',7),low:gp('M216 212V20M202 212H230M196 206H216',7),
 press:gp('M84 160V212M140 190V212M206 212L245 56M70 212H224',6)+pad('M58 126L110 190H142'),prone:gp('M95 146V212M190 146V212M84 212H202',6)+pad('M70 144H200'),
 step:`<path d="M143 199h48v17h-48z" fill="var(--pad)"/>`+gp('M200 212V4',6),thrust:`<rect x="56" y="162" width="52" height="54" rx="6" fill="var(--pad)"/>`,seat:gp('M142 170V212M122 212H164',6)+pad('M110 88L116 166H168'),
-seatlow:gp('M132 178V212M112 212H152',6)+pad('M106 173H152')+`<path d="M176 206h22v10h-22z" fill="var(--pad)"/>`};
+bbox:`<rect x="58" y="174" width="52" height="42" rx="6" fill="var(--pad)"/>`,sbox:`<rect x="146" y="191" width="56" height="25" rx="4" fill="var(--pad)"/>`,seatlow:gp('M132 178V212M112 212H152',6)+pad('M106 173H152')+`<path d="M176 206h22v10h-22z" fill="var(--pad)"/>`};
 const lp=(a,b,t)=>a+(b-a)*t,at=(v,t)=>Array.isArray(v[0])?[lp(v[0][0],v[1][0],t),lp(v[0][1],v[1][1],t)]:v,num_=(v,t)=>Array.isArray(v)?lp(v[0],v[1],t):v;
 const arc=(c,v,t)=>{if(!Array.isArray(v[0]))return v;const q=v.map(p=>[Math.hypot(p[0]-c[0],p[1]-c[1]),Math.atan2(p[1]-c[1],p[0]-c[0])]);let d=q[1][1]-q[0][1];if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;const r=lp(q[0][0],q[1][0],t),a=q[0][1]+d*t;return[c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)]};
 const ik=(p,q,l,m,dir)=>{const dx=q[0]-p[0],dy=q[1]-p[1],r=Math.hypot(dx,dy)||1,d=Math.min(r,l+m-.1),x=dx/r,y=dy/r,a=(l*l-m*m+d*d)/(2*d),h=Math.sqrt(Math.max(0,l*l-a*a))*dir;return[p[0]+x*a-y*h,p[1]+y*a+x*h]};
@@ -104,13 +128,13 @@ function draw(x,t){
  let o=x.v==2?'':'<path d="M18 217H302" stroke="var(--gear)" stroke-width="3" stroke-linecap="round"/>';o+=gear[x.g]||'';const has=q=>x.m.includes(q);
  if(x.v){
   const sy=num_(x.sy,t),S=[22,sy],w=x.pol?arc(S,x.w,t):at(x.w,t),e=ik(S,w,34,32,1),M=(p,s)=>[160+s*p[0],p[1]];
-  if(x.v==2)o+=limb([140,sy],[180,sy],13,13,SH)+(has('chest')?ln([[146,sy-7],[174,sy-7]],9,MU):'')+ci([160,sy-5],13,SK)+ci([160,sy-2],12,'var(--hair)');
-  else{const hy=num_(x.hy,t),k=x.k_||[13,hy+40],a=x.a||[13,hy+48];
+  if(x.v==2)o+=limb([140,sy],[180,sy],13,13,SH)+(has('chest')?ln([[146,sy-7],[174,sy-7]],9,MU):'')+ci([160,sy-5],13,SK)+ci([160,sy-2],12,'var(--hair)')+(FEM?ln([[160,sy+8],[163,sy+23]],7,'var(--hair)'):'');
+  else{const hy=num_(x.hy,t),k=at(x.k_||[13,hy+40],t),a=at(x.a||[13,hy+48],t);
    if(x.d=='pad')o+=gp(`M160 ${hy+58}V212`,8)+pad(`M134 ${hy+56}H186`);
    for(const s of[-1,1])o+=leg(M([10,hy+2],s),M(k,s),M(a,s),M([a[0]+5,a[1]+4],s));
-   o+=`<path d="M138 ${sy}Q160 ${sy-7} 182 ${sy}L173 ${hy}H147Z" fill="${SH}" stroke="${SH}" stroke-width="12" stroke-linejoin="round"/>`;
-   if(has('lat'))for(const s of[-1,1])o+=ln([M([17,sy+12],s),M([9,sy+36],s)],10,MU);
-   o+=limb([160,sy-8],[160,sy-16],5.5,5.5,SK)+ci([160,sy-26],12.5,SK)+`<path d="M147.500 ${sy-26}a12.500 12.500 0 0 1 25 0q-12.500 -7 -25 0z" fill="var(--hair)"/>`}
+   o+=`<path d="${FEM?`M141 ${sy}Q160 ${sy-6} 179 ${sy}L170 ${lp(sy,hy,.6)}L174 ${hy}H146L150 ${lp(sy,hy,.6)}Z`:`M138 ${sy}Q160 ${sy-7} 182 ${sy}L173 ${hy}H147Z`}" fill="${SH}" stroke="${SH}" stroke-width="12" stroke-linejoin="round"/>`;
+   if(has('glu'))for(const s of[-1,1])o+=ln([M([15,hy-2],s),M([17,hy+7],s)],11,MU);if(x.d=='padk')for(const s of[-1,1])o+=ln([M([k[0]+10,k[1]-10],s),M([k[0]+10,k[1]+12],s)],9,RD);if(has('lat'))for(const s of[-1,1])o+=ln([M([17,sy+12],s),M([9,sy+36],s)],10,MU);
+   o+=(FEM?`<path d="M166 ${sy-38}q17 0 14 28q-3 7 -7 0q0 -14 -9 -18z" fill="var(--hair)"/>`:'')+limb([160,sy-8],[160,sy-16],5,5,SK)+ci([160,sy-26],12,SK)+`<path d="M147.500 ${sy-26}a12.500 12.500 0 0 1 25 0q-12.500 -7 -25 0z" fill="var(--hair)"/>`}
   if(x.d=='bar')o+=ln([[160,6],[160,w[1]]],2,'var(--gear)')+ln([[98,w[1]+7],[108,w[1]],[212,w[1]],[222,w[1]+7]],6,RD);
   if(x.d=='vbar')o+=ln([[160,6],[160,w[1]-8]],2,'var(--gear)')+ln([[148,w[1]],[160,w[1]-9],[172,w[1]]],6,RD);
   for(const s of[-1,1]){if(x.d=='db')o+=db(M(w,s));o+=limb(M(e,s),M(w,s),5.6,4.2,SK)+limb(M(S,s),M(e,s),8,6,SH);
@@ -118,17 +142,17 @@ function draw(x,t){
    o+=ci(M(w,s),5.4,SK);if(x.d=='hnd')o+=ln([M([w[0],w[1]-6],s),M([w[0],w[1]+6],s)],6,RD)}
   return o}
  const s=at(x.s,t),h=at(x.h,t),hd=at(x.hd,t),w=x.e?arc(x.e,x.w,t):x.pol?arc(s,x.w,t):at(x.w,t),e=x.e||ik(s,w,34,32,x.eb||1),B=x.fs||1;
- const k0=x.k_&&at(x.k_,t),a=x.k_&&!Array.isArray(x.k_[0])?arc(x.k_,x.a,t):at(x.a,t),k=k0||ik(h,a,48,48,-1);
+ const k0=x.k_&&at(x.k_,t),a=x.la?arc(h,x.a,t):x.k_&&!Array.isArray(x.k_[0])?arc(x.k_,x.a,t):at(x.a,t),k=k0||ik(h,a,48,48,-1);
  let toe=x.toe||[a[0]+15,a[1]+3];if(x.fr){const dx=a[0]-k[0],dy=a[1]-k[1],r=Math.hypot(dx,dy);toe=[a[0]+x.fr*dy/r*14,a[1]-x.fr*dx/r*14]}
- if(x.a2)o+=leg(h,ik(h,x.a2,48,48,-1),x.a2,[111,211],1);
+ if(x.a2){const z=at(x.a2,t);o+=leg(h,ik(h,z,48,48,-1),z,x.toe2||[z[0]+11,z[1]+(z[1]>200?3:10)],1)}
  if(x.d=='plate')o+=plate(w);if(x.d=='platesh')o+=plate([s[0]-6,s[1]-6]);
- if(x.d=='cable')o+=ln([[194,10],w],2,'var(--gear)');if(x.d=='cablelow')o+=ln([[198,204],w],2,'var(--gear)');
+ if(x.d=='cable')o+=ln([[194,10],w],2,'var(--gear)');if(x.d=='cableleg')o+=ln([[198,204],a],2,'var(--gear)')+ci(a,7,RD);if(x.d=='cablelow')o+=ln([[198,204],w],2,'var(--gear)');
  if(x.d=='grip')o+=gp(`M${w[0]} ${w[1]}V60H216V212`,5);
  if(x.d=='sh')o+=ln([[s[0]-6,s[1]-14],[200,s[1]-14]],10,RD);if(x.d=='knee')o+=ln([[k[0]-14,k[1]-13],[k[0]+12,k[1]-13]],10,RD);
  if(x.d=='plat'){const c=[a[0]+7,a[1]-6.6];o+=ln([[c[0]-28,c[1]-29],[c[0]+20,c[1]+21]],10,RD)}
- o+=leg(h,k,a,toe)+limb(on(s,hd,.2),on(s,hd,.75),5.5,5.5,SK)+limb(s,h,11,9.5,SH)+ci(h,9.7,SO);
- o+=ci(hd,12.5,SK);{const g=Math.atan2(hd[1]-s[1],hd[0]-s[0])*180/Math.PI+90;o+=`<path transform="translate(${hd[0]} ${hd[1]}) rotate(${g.toFixed(1)}) scale(${B} 1)" d="M-12.500 4a12.500 12.500 0 0 1 21 -12q-10 1 -12 5 -2 6 -9 7z" fill="var(--hair)"/>`}
- if(has('quad'))o+=ln([on(h,k,.2,-4*B),on(h,k,.82,-4*B)],7,MU);if(has('ham'))o+=ln([on(h,k,.3,4*B),on(h,k,.85,4*B)],7,MU);if(has('glu'))o+=ci(on(h,k,.02,5*B),7.500,MU);if(has('calf'))o+=ln([on(k,a,.15,3*B),on(k,a,.5,3*B)],6.500,MU);
+ o+=leg(h,k,a,toe)+limb(on(s,hd,.2),on(s,hd,.75),5.5,5.5,SK)+(FEM?limb(s,h,10,9,SH)+ci(on(h,k,.02,2*B),10.6,SO):limb(s,h,11,9.5,SH)+ci(h,9.7,SO));
+ o+=ci(hd,12.5,SK);{const g=Math.atan2(hd[1]-s[1],hd[0]-s[0])*180/Math.PI+90;o+=`<path transform="translate(${hd[0]} ${hd[1]}) rotate(${g.toFixed(1)}) scale(${B} 1)" d="M-12.500 4a12.500 12.500 0 0 1 21 -12q-10 1 -12 5 -2 6 -9 7z${FEM?' M-9 -8q-15 -1 -14 17q2 6 5 1q1 -9 10 -11z':''}" fill="var(--hair)"/>`}
+ if(has('quad'))o+=ln([on(h,k,.2,-4*B),on(h,k,.82,-4*B)],7,MU);if(has('ham'))o+=ln([on(h,k,.3,4*B),on(h,k,.85,4*B)],7,MU);if(has('glu'))o+=ci(on(h,k,.03,5*B),8.200,MU);if(has('calf'))o+=ln([on(k,a,.15,3*B),on(k,a,.5,3*B)],6.500,MU);
  if(has('chest'))o+=ln([on(s,h,.12,-6*B),on(s,h,.32,-6*B)],8,MU);if(has('lat'))o+=ln([on(s,h,.2,5*B),on(s,h,.6,5*B)],8,MU);if(has('abs'))o+=ln([on(s,h,.42,-5*B),on(s,h,.85,-5*B)],8,MU);
  if(x.d=='hipbar')o+=plate([h[0],h[1]-13],.9);
  if(x.d=='roll'||x.d=='shin'){const u=(x.d=='shin'?1:x.fs?1:-1),dx=a[0]-k[0],dy=a[1]-k[1],r=Math.hypot(dx,dy);o+=ci([a[0]-dx/r*7+u*dy/r*13,a[1]-dy/r*7-u*dx/r*13],8.500,RD)}
