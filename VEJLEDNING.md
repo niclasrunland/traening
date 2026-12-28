@@ -23,7 +23,7 @@ Andre kan se appens kode, men ikke dine data. De bliver på din telefon.
 Tag en kopi under Profil > Eksportér en gang imellem. Sletter du appen eller browserens data, forsvinder dine data også.
 
 ## Opdateringer
-Læg de nye filer op samme sted, og hæv nummeret i første kodelinje i `sw.js`. Appen spørger selv, om du vil opdatere.
+Læg de nye filer op samme sted, og skriv det nye versionsnummer i `sw.js`, `app.js`, `style.css` og `index.html`. Det skal være ens alle fire steder. Appen spørger selv, om du vil opdatere.
 
 ## AI-skøn på mad (valgfrit)
 Appen bruger en indbygget liste over danske fødevarer. Vil du have AI-skøn, skal en udvikler lave en lille serverfunktion, hvor API-nøglen ligger, og skrive dens adresse i `AI_URL` øverst i `app.js`. Læg aldrig nøglen i appen.
