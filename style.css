@@ -1,5 +1,5 @@
-/* v4.2.0 */
-:root{--ver:"4.2.0"}
+/* v4.3.0 */
+:root{--ver:"4.3.0"}
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/b400.woff2)}
 @font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/b500.woff2)}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/b600.woff2)}
@@ -119,3 +119,4 @@ input[type=range]{-webkit-appearance:none;appearance:none;border:0;padding:0;bac
 #splash{position:fixed;inset:0;z-index:60;background:#1f2d27;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;transition:opacity .5s ease;animation:spx .01s 5s forwards}#splash.ud{opacity:0;pointer-events:none}#splash svg,#splash p{transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .3s}#splash.ud svg{transform:scale(1.7);opacity:0}#splash.ud p{transform:translateY(-14px);opacity:0}
 .ind .hero>.in,.ind main{animation:ind .55s cubic-bezier(.2,.8,.2,1)}.ind .hero>.in{animation-name:inh}.ind nav{animation:indn .55s cubic-bezier(.2,.8,.2,1)}@keyframes ind{from{transform:translateY(24px)}}@keyframes inh{from{transform:translateY(16px);opacity:0}}@keyframes indn{from{transform:translateY(100%)}}
 #splash svg{width:190px;height:174px}#splash p{font:700 34px/1.1 BC,"Arial Narrow",sans-serif;overflow-wrap:anywhere}#splash p:empty{display:none}@keyframes spx{to{visibility:hidden;opacity:0;pointer-events:none}}
+.wdp.six{grid-template-columns:repeat(6,minmax(0,1fr))}.wdp .num{font-size:26px}

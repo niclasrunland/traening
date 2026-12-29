@@ -138,6 +138,7 @@ const plate=(p,o=1)=>`<g opacity="${o}">${ci(p,22,RD)}<circle cx="${p[0]}" cy="$
 const SK='var(--skin)',SH='var(--shirt)',SO='var(--short)',SE='var(--shoe)';
 function leg(h,k,a,toe,dim){return limb(k,a,6.5,4.6,dim?'var(--skin2)':SK)+limb(h,k,10,7.4,SO)+limb(a,toe,5.4,4,dim?'var(--gear)':SE)}
 function draw(x,t){
+ if(x.own)return'<g transform="translate(160 106)"><rect x="-86" y="-6" width="172" height="12" rx="6" fill="var(--gear)"/><rect x="-72" y="-46" width="26" height="92" rx="9" fill="var(--iron)"/><rect x="46" y="-46" width="26" height="92" rx="9" fill="var(--iron)"/><rect x="-94" y="-30" width="18" height="60" rx="7" fill="var(--shirt)"/><rect x="76" y="-30" width="18" height="60" rx="7" fill="var(--shirt)"/></g>';
  let o=x.v==2?'':'<path d="M18 217H302" stroke="var(--gear)" stroke-width="3" stroke-linecap="round"/>';o+=gear[x.g]||'';const has=q=>x.m.includes(q);
  if(x.v){
   const sy=num_(x.sy,t),S=[22,sy],w=x.pol?arc(S,x.w,t):at(x.w,t),e=ik(S,w,34,32,1),M=(p,s)=>[160+s*p[0],p[1]];
